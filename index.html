@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring 2027 Weekly Schedule · Yale SOM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f3ee; --ink:#13254a; --navy:#0f2148; --muted:#5f6573; --line:#e6e2d8; --card:#fff;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --hour:84px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+  .wrap{max-width:1900px;margin:0 auto;padding:44px 52px 40px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:26px;border-bottom:2.5px solid var(--navy)}
+  .eyebrow{font:500 15px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+  h1{font:700 clamp(36px,4.6vw,62px)/1.05 var(--serif);margin:0;color:var(--navy);letter-spacing:-.01em}
+  .intro{max-width:520px;color:var(--muted);font-size:17px;line-height:1.6;margin:0 0 6px}
+  .tabs{display:flex;gap:10px;margin:36px 0 28px;flex-wrap:wrap}
+  .tab{font:700 22px var(--serif);padding:14px 36px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--navy);color:#fff}
+  .tab small{display:block;font:500 11px var(--mono);letter-spacing:.06em;opacity:.75;margin-top:2px}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+  .termnote{font:500 14px var(--mono);color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-end}
+  .legend span{display:flex;align-items:center;gap:9px;font-size:16px;color:#3b4150}
+  .legend i{width:13px;height:13px;border-radius:2px;display:inline-block}
+  .legend em{font:500 10.5px var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:1px 6px;border-radius:999px}
+  .cal{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .head{display:grid;grid-template-columns:102px repeat(5,1fr);background:#0d1f45;color:#fff}
+  .head div{font:700 21px var(--serif);text-align:center;padding:16px 0;border-left:1px solid rgba(255,255,255,.12)}
+  .head div:first-child{border-left:0}
+  .body{display:grid;grid-template-columns:102px repeat(5,1fr);position:relative}
+  .times{position:relative}
+  .times span{position:absolute;right:12px;font:400 14px var(--mono);color:var(--muted);transform:translateY(-50%);background:var(--card);padding:0 2px}
+  .day{position:relative;border-left:1px solid var(--line)}
+  .hl{position:absolute;left:0;right:0;border-top:1px solid #efece4}
+  .blk{position:absolute;left:7px;right:7px;border-radius:5px;border-left:4px solid var(--c);background:var(--bg-c);padding:10px 14px;overflow:hidden;box-shadow:0 1px 2px rgba(20,30,60,.06)}
+  .blk b{display:block;font:700 19px/1.25 var(--serif);color:var(--c)}
+  .blk .m{font:400 14px/1.45 var(--mono);color:var(--c);opacity:.95}
+  .blk .tag{display:inline-block;margin-top:4px;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:0 7px;opacity:.85}
+  .blk.short{padding:6px 12px}
+  .blk.short b{font-size:16px}
+  .blk.short .m{font-size:12.5px}
+  .ab{display:none}
+  .foot{margin-top:24px;font:400 16px/1.8 var(--mono);color:var(--muted)}
+  .foot .sum{display:block;color:var(--ink);margin-top:6px}
+  @media (max-width:900px){
+    :root{--hour:64px}
+    .wrap{padding:22px 12px 28px}
+    header{flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:16px}
+    .eyebrow{font-size:11px;margin-bottom:6px}
+    h1{font-size:32px}
+    .intro{font-size:14px;line-height:1.5}
+    .tabs{margin:18px 0 14px;flex-wrap:nowrap}
+    .tab{flex:1;font-size:18px;padding:10px 8px}
+    .bar{margin-bottom:12px;gap:8px}
+    .termnote{font-size:12px}
+    .legend{justify-content:flex-start;gap:6px 14px}
+    .legend span{font-size:13px;gap:6px}
+    .legend em{display:none}
+    .foot{font-size:12px;line-height:1.6}
+    .full{display:none} .ab{display:inline}
+    .head div{font-size:15px;padding:10px 0}
+    .head,.body{grid-template-columns:38px repeat(5,1fr)}
+    .blk,.blk.short{left:2px;right:2px;padding:4px 2px 4px 4px;border-left-width:3px}
+    .blk b,.blk.short b{font-size:9.5px;line-height:1.15;letter-spacing:-.01em}
+    .blk .tag{display:none}
+    .blk .m,.blk.short .m{font-size:9.5px;line-height:1.3;letter-spacing:-.02em}
+    .times span{font-size:10px;right:4px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Yale School of Management · Class of 2028 · Red Cohort</p>
+      <h1>Spring 2027 Weekly Schedule</h1>
+    </div>
+    <p class="intro">My Red cohort core courses plus two electives, Impact Measurement and IE: Uruguay. Pick a term to see its weekly pattern. All sections meet in Evans Hall.</p>
+  </header>
+
+  <nav class="tabs" role="tablist"></nav>
+  <div class="bar">
+    <div class="termnote" id="termnote"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="cal">
+    <div class="head"><div></div><div><span class="full">Monday</span><span class="ab">Mon</span></div><div><span class="full">Tuesday</span><span class="ab">Tue</span></div><div><span class="full">Wednesday</span><span class="ab">Wed</span></div><div><span class="full">Thursday</span><span class="ab">Thu</span></div><div><span class="full">Friday</span><span class="ab">Fri</span></div></div>
+    <div class="body" id="body"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+// Source: SOM Spring 2027 Course Planner (course list export, Nov 30, 2026). Confirm in official SOM systems.
+const COURSES = [
+  {code:"MGT 423-04", title:"Sourcing & Managing Funds", ab:"Sourcing", term:"s1", kind:"Core", units:2, room:"Evans 4420", fac:"Geert Rouwenhorst / Jacob Thomas", dates:"Jan 19 – Mar 2", mt:[["T","10:05","11:25"],["Th","10:05","11:25"]], c:"#3d6b66"},
+  {code:"MGT 420-05", title:"The Workforce", ab:"Workforce", term:"s1", kind:"Core", units:2, room:"Evans 2410", fac:"James Baron / Laura Adler / Minjae Kim", dates:"Jan 19 – Mar 2", mt:[["T","13:00","14:20"],["Th","13:00","14:20"]], c:"#6a4c97"},
+  {code:"MGT 422-05", title:"Operations Engine", ab:"Ops", term:"s1", kind:"Core", units:2, room:"Evans 4410", fac:"Lesley Meng", dates:"Jan 19 – Mar 2", mt:[["T","14:35","15:55"],["Th","14:35","15:55"]], c:"#995a2b"},
+  {code:"MGT 408-02", title:"Introduction to Negotiation", ab:"Negot.", term:"s1", kind:"Core", units:1, room:"Evans 2400", fac:"Barry Nalebuff / Daylian Cain", dates:"Jan 19 – Feb 11", tag:"Through Feb 11", mt:[["W","13:00","15:00"]], c:"#a03c37"},
+  {code:"MGT 801-01", title:"Impact Measurement & Financial Reporting in the Social Sector", ab:"Impact Meas.", short:"Impact Measurement & Financial Reporting", term:"s1", kind:"Elective", units:2, room:"Evans 4430", fac:"Raphael Duguay", dates:"Jan 19 – Mar 2", mt:[["T","8:30","9:50"],["Th","8:30","9:50"]], c:"#4b7637"},
+  {code:"MGT 416-11", title:"IE: Uruguay", ab:"Uruguay", term:"s1", kind:"Elective", units:4, room:"Evans 2230", fac:"Lorenzo Caliendo", dates:"Spring 1", mt:[["T","16:10","19:10"]], c:"#2b7697"},
+  {code:"MGT 421-04", title:"Innovator", ab:"Innovator", term:"s2", kind:"Core", units:2, room:"Evans 4410", fac:"Tristan Botelho / Balazs Kovacs", dates:"Mar 22 – May 4", mt:[["T","8:30","9:50"],["Th","8:30","9:50"]], c:"#355a91"},
+  {code:"MGT 425-02", title:"The Global Macroeconomy", ab:"Macro", term:"s2", kind:"Core", units:2, room:"Evans 2410", fac:"Lorenzo Caliendo / Peter Schott", dates:"Mar 22 – May 4", mt:[["T","10:05","11:25"],["Th","10:05","11:25"]], c:"#8a6417"},
+  {code:"MGT 430-01", title:"The Executive", ab:"Executive", term:"s2", kind:"Core", units:2, room:"Evans 4420", fac:"Ravi Dhar", dates:"Mar 22 – May 4", mt:[["M","10:05","11:25"],["W","10:05","11:25"]], c:"#86396a"},
+];
+const TERMS = [
+  {key:"s1", name:"Spring 1", sub:"Jan 19 – Mar 2"},
+  {key:"s2", name:"Spring 2", sub:"Mar 22 – May 4"},
+];
+const DAYS = ["M","T","W","Th","F"];
+const START = 8*60;
+
+const toMin = s => { const [h,m] = s.split(":").map(Number); return h*60+m; };
+const fmt = s => { const t = toMin(s), h = Math.floor(t/60), m = t%60; return `${h%12||12}${m?":"+String(m).padStart(2,"0"):""} ${h>=12?"PM":"AM"}`; };
+const clock = s => { const t = toMin(s), h = Math.floor(t/60), m = t%60; return `${h%12||12}:${String(m).padStart(2,"0")}`; };
+const hourLabel = h => `${h%12||12} ${h>=12?"PM":"AM"}`;
+const tint = (hex, a) => { const n = parseInt(hex.slice(1),16); const mix = v => Math.round(v*a + 255*(1-a)); return `rgb(${mix(n>>16)},${mix((n>>8)&255)},${mix(n&255)})`; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let term = location.hash==="#spring2" ? "s2" : "s1";
+
+function render(){
+  const rows = COURSES.filter(c => c.term === term);
+  const t = TERMS.find(x => x.key === term);
+  const latest = Math.max(...rows.flatMap(c => c.mt.map(m => toMin(m[2]))));
+  const END = Math.max(18*60, Math.ceil(latest/60)*60 + 60);
+  const hpx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hour"));
+  const px = m => (m - START) / 60 * hpx;
+  const height = px(END);
+
+  document.querySelector(".tabs").innerHTML = TERMS.map(x =>
+    `<button class="tab" role="tab" aria-selected="${x.key===term}" data-k="${x.key}">${x.name}<small>${x.sub}</small></button>`).join("");
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    term = b.dataset.k;
+    history.replaceState(null, "", term==="s1" ? location.pathname : "#spring2");
+    render();
+  });
+
+  const units = rows.reduce((s,c) => s + c.units, 0);
+  document.getElementById("termnote").textContent = `${t.name} · ${t.sub} · ${rows.length} course${rows.length>1?"s":""} · ${units} units`;
+  document.getElementById("legend").innerHTML = rows.map(c =>
+    `<span><i style="background:${c.c}"></i>${esc(c.short||c.title)}${c.kind==="Elective" ? " <em>Elective</em>" : ""}</span>`).join("");
+
+  let lines = "", labels = "";
+  for (let h = START/60; h <= END/60; h++){
+    const y = px(h*60);
+    lines += `<div class="hl" style="top:${y}px"></div>`;
+    if (h < END/60) labels += `<span style="top:${Math.max(y, 9)}px">${hourLabel(h)}</span>`;
+  }
+  const cols = DAYS.map(d => {
+    const blocks = rows.flatMap(c => c.mt.filter(m => m[0]===d).map(m => {
+      const top = px(toMin(m[1])) + 3, h = px(toMin(m[2])) - px(toMin(m[1])) - 6;
+      const short = h < 100;
+      return `<div class="blk${short?" short":""}" style="--c:${c.c};--bg-c:${tint(c.c,.13)};top:${top}px;height:${h}px"
+        title="${esc(`${c.code} ${c.title}\n${c.fac}\n${c.dates} · ${c.units} units`)}">
+        <b><span class="full">${esc(c.short||c.title)}</span><span class="ab">${esc(c.ab)}</span></b>
+        <div class="m"><span class="full">${fmt(m[1])}–${fmt(m[2])}</span><span class="ab">${clock(m[1])}–${clock(m[2])}</span></div>
+        <div class="m"><span class="full">${esc(c.room)}</span><span class="ab">${esc(c.room.replace("Evans ",""))}</span></div>
+        ${c.tag ? `<span class="tag full">${esc(c.tag)}</span>` : ""}
+      </div>`;
+    })).join("");
+    return `<div class="day" style="height:${height}px">${lines}${blocks}</div>`;
+  }).join("");
+  document.getElementById("body").innerHTML = `<div class="times" style="height:${height}px">${labels}</div>${cols}`;
+
+  const all = COURSES.reduce((s,c) => s + c.units, 0);
+  document.getElementById("foot").innerHTML = rows.map(c => `${esc(c.code)} ${esc(c.title)}`).join(" · ") +
+    `<span class="sum">Spring 2027 total: ${COURSES.length} courses · ${all} units</span>`;
+}
+render();
+</script>
+</body>
+</html>
